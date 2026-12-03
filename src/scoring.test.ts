@@ -207,9 +207,9 @@ check("levels satisfy stop < entryLow <= price <= entryHigh < target, all > 0", 
   assert.ok(lv.riskRewardRatio > 0, "R:R > 0");
 });
 
-check("holding period comes from category config (midcap=120 for positional)", () => {
+check("holding period comes from category config (midcap=35 for positional)", () => {
   const lv = computeTradeLevels(makeTrend(100, 150, 260), "midcap", "positional");
-  assert.strictEqual(lv.suggestedHoldingDays, 120);
+  assert.strictEqual(lv.suggestedHoldingDays, 35);
 });
 
 check("swing horizon trade levels use shorter holding period", () => {

@@ -30,13 +30,13 @@ export const CATEGORY_LABEL: Record<string, string> = {
 
 export const HORIZON_LABEL: Record<string, string> = {
   swing: 'Swing (10–15d)',
-  positional: 'Positional (2–3m)',
+  positional: 'Positional (30–35d)',
   longterm: 'Long-Term (1–2y)',
 };
 
 export const HORIZON_SHORT_LABEL: Record<string, string> = {
   swing: '10–15d',
-  positional: '2–3m',
+  positional: '30–35d',
   longterm: '1–2y',
 };
 

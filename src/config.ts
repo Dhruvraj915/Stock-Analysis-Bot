@@ -64,6 +64,8 @@ export const UNIVERSE: Record<CapCategory, UniverseEntry[]> = {
     { ticker: "ADANIENT.NS", name: "Adani Enterprises" },
     { ticker: "COALINDIA.NS", name: "Coal India" },
     { ticker: "BAJAJFINSV.NS", name: "Bajaj Finserv" },
+    { ticker: "VEDL.NS", name: "Vedanta" },
+    { ticker: "JPL.NS", name: "Jio Platforms" },
   ],
   midcap: [
     { ticker: "TATAPOWER.NS", name: "Tata Power" },
@@ -128,6 +130,8 @@ export const UNIVERSE: Record<CapCategory, UniverseEntry[]> = {
     { ticker: "ELGIEQUIP.NS", name: "Elgi Equipments" },
     { ticker: "SHILPAMED.NS", name: "Shilpa Medicare" },
     { ticker: "NH.NS", name: "Narayana Hrudayalaya" },
+    { ticker: "CRIZAC.NS", name: "Crizac" },
+    { ticker: "SRIT.NS", name: "SRIT India" },
   ],
 };
 
@@ -218,8 +222,8 @@ export const HORIZON_PROFILES: Record<HoldingHorizon, HorizonProfile> = {
   },
   positional: {
     name: "positional",
-    displayName: "Positional (2–3 Months)",
-    holdingRangeLabel: "2–3 months",
+    displayName: "Positional (30–45 Days)",
+    holdingRangeLabel: "30–45 days",
     historyYears: 2,
     compositeWeights: {
       fundamental: 0.58, // 58% fundamentals
@@ -234,27 +238,27 @@ export const HORIZON_PROFILES: Record<HoldingHorizon, HorizonProfile> = {
     technicalParams: {
       smaShortPeriod: 50,
       smaLongPeriod: 200,
-      momentumLookbackDays: 126, // ~6 months trading days
+      momentumLookbackDays: 63, // ~3 months trading days
       rsiPeriod: 14,
-      rsiOverbought: 72,
-      rsiOversold: 28,
+      rsiOverbought: 68,
+      rsiOversold: 40,
       rsiPenalty: 0.15,
       volumeConfirmation: true,
     },
     tradeParams: {
       atrPeriod: 14,
-      supportResistanceWindowDays: 120,
-      entryBandAtrMult: 0.5,
-      targetAtrMult: 4.0,
-      stopAtrMult: 2.5,
-      minRiskReward: 1.4,
-      defaultHoldingDays: 90,
-      holdingDaysMin: 60,
-      holdingDaysMax: 120,
+      supportResistanceWindowDays: 20, // 20-day swing low/high
+      entryBandAtrMult: 0.4,
+      targetAtrMult: 2.6,
+      stopAtrMult: 1.8,
+      minRiskReward: 1.1,
+      defaultHoldingDays: 35,
+      holdingDaysMin: 25,
+      holdingDaysMax: 45,
       holdingDaysByCategory: {
-        largecap: 90,
-        midcap: 120,
-        smallcap: 150,
+        largecap: 30,
+        midcap: 35,
+        smallcap: 35,
       },
     },
   },

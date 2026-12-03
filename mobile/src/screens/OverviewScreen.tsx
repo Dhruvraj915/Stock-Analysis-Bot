@@ -1,67 +1,94 @@
 import { useCallback, useMemo, useState } from 'react';
 import {
   FlatList,
-  Pressable,
+  Platform,
   RefreshControl,
-  ScrollView,
   StyleSheet,
+  View as RNView,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { MarketRegimeCard } from '@/components/MarketRegimeCard';
 import { PickCard } from '@/components/PickCard';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ScreenState';
-import { StatCard } from '@/components/StatCard';
+import { SearchBar } from '@/components/SearchBar';
+import { SortChips } from '@/components/SortChips';
 import { Text, View } from '@/components/Themed';
 import {
   computeLedgerStats,
   fetchLedger,
+  filterBySearch,
+  getInitialLedger,
   getTopRecommendedPicks,
   isActive,
+  sortLedgerEntries,
+  SortOption,
 } from '@/lib/data';
-import { daysBetweenDates, formatPct, HORIZON_LABEL } from '@/lib/format';
-import { HoldingHorizon, HOLDING_HORIZONS, LedgerEntry } from '@/lib/types';
+import { formatPct } from '@/lib/format';
+import { LedgerEntry } from '@/lib/types';
 import { useAsyncData } from '@/hooks/useAsyncData';
 import { useThemeColors } from '@/hooks/useThemeColors';
+import { useColorScheme } from '@/components/useColorScheme';
+import { useHeaderHeight } from '@react-navigation/elements';
+import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { useScrollVisibility } from '@/context/ScrollVisibilityContext';
 
 export default function OverviewScreen() {
   const colors = useThemeColors();
-  const loader = useCallback(fetchLedger, []);
-  const { state, refreshing, refresh } = useAsyncData<LedgerEntry[]>(loader);
-  const [horizonFilter, setHorizonFilter] = useState<HoldingHorizon | null>(
-    null,
-  );
+  const scheme = useColorScheme();
+  const isDark = scheme === 'dark';
+  const insets = useSafeAreaInsets();
+  const navHeaderHeight = useHeaderHeight();
+  const headerHeight =
+    navHeaderHeight > 0
+      ? navHeaderHeight
+      : insets.top + (Platform.OS === 'ios' ? 44 : 56);
+  const navTabBarHeight = useBottomTabBarHeight();
+  const tabBarHeight =
+    navTabBarHeight > 0 ? navTabBarHeight : insets.bottom + 60;
+  const { handleScroll } = useScrollVisibility();
 
-  // Filter entries by selected horizon (or all)
+  const loader = useCallback(fetchLedger, []);
+  const { state, refreshing, refresh } = useAsyncData<LedgerEntry[]>(
+    loader,
+    getInitialLedger(),
+  );
+  const [refreshCount, setRefreshCount] = useState(0);
+
+  const handleRefresh = useCallback(async () => {
+    setRefreshCount(c => c + 1);
+    await refresh();
+  }, [refresh]);
+
+  const [search, setSearch] = useState('');
+  const [sort, setSort] = useState<SortOption>('newest');
+
   const entries = useMemo(() => {
     if (state.status !== 'ready') return [];
-    if (!horizonFilter) return state.data;
-    return state.data.filter(
-      e => (e.horizon ?? 'positional') === horizonFilter,
-    );
-  }, [state, horizonFilter]);
+    return state.data;
+  }, [state]);
 
   const stats = useMemo(() => computeLedgerStats(entries), [entries]);
 
-  // Open picks
-  const openPicks = useMemo(() => {
-    return entries
-      .filter(e => isActive(e.status))
-      .sort((a, b) => (a.date < b.date ? 1 : -1));
+  // Base open picks
+  const baseOpenPicks = useMemo(() => {
+    return entries.filter(e => isActive(e.status));
   }, [entries]);
 
-  // Top recommended picks of the day (scored by entry proximity, freshness, score, R:R)
-  const topPicks = useMemo(
-    () => getTopRecommendedPicks(openPicks),
-    [openPicks],
-  );
+  // Filtered & Sorted open picks
+  const displayedOpenPicks = useMemo(() => {
+    let list = [...baseOpenPicks];
+    if (search.trim()) {
+      list = filterBySearch(list, search);
+    }
+    return sortLedgerEntries(list, sort);
+  }, [baseOpenPicks, search, sort]);
 
-  // Picks nearing suggested horizon expiry (within 7 days or past)
-  const reviewSoonPicks = useMemo(() => {
-    return openPicks.filter(e => {
-      const daysHeld = daysBetweenDates(e.date);
-      const total = e.suggestedHoldingDays || 90;
-      return daysHeld >= total - 7;
-    });
-  }, [openPicks]);
+  // Featured top pick of the day
+  const topPick = useMemo(() => {
+    const picks = getTopRecommendedPicks(baseOpenPicks, 1);
+    return picks.length > 0 ? picks[0] : null;
+  }, [baseOpenPicks]);
 
   if (state.status === 'loading') return <LoadingState />;
   if (state.status === 'error')
@@ -69,374 +96,242 @@ export default function OverviewScreen() {
 
   return (
     <FlatList
-      data={openPicks}
+      data={displayedOpenPicks}
       keyExtractor={item => item.id}
       style={{ backgroundColor: colors.background }}
-      contentContainerStyle={styles.list}
+      contentContainerStyle={[
+        styles.list,
+        {
+          paddingTop: headerHeight + 10,
+          paddingBottom: tabBarHeight + 24,
+        },
+      ]}
+      onScroll={handleScroll}
+      scrollEventThrottle={16}
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
-          onRefresh={refresh}
+          onRefresh={handleRefresh}
           tintColor={colors.tint}
+          progressViewOffset={headerHeight}
         />
       }
       ListHeaderComponent={
         <>
-          <Text style={styles.heading}>Stock Research & Picks</Text>
-          <Text style={[styles.subheading, { color: colors.textSecondary }]}>
-            Rule-based algorithmic strategies across multiple holding horizons.
-          </Text>
+          {/* Market Indices Strip */}
+          <MarketRegimeCard refreshTrigger={refreshCount} />
 
-          {/* Horizon Selection Chips */}
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            style={styles.horizonScroll}
-            contentContainerStyle={styles.horizonScrollContent}
+          {/* Differentiated Performance Summary Bar */}
+          <View
+            style={[
+              styles.summaryBar,
+              {
+                backgroundColor: isDark ? '#141824' : '#F1F5F9',
+                borderColor: isDark
+                  ? 'rgba(16, 185, 129, 0.22)'
+                  : 'rgba(5, 150, 105, 0.18)',
+              },
+            ]}
           >
-            <HorizonChip
-              label="All Horizons"
-              active={horizonFilter === null}
-              onPress={() => setHorizonFilter(null)}
-            />
-            {HOLDING_HORIZONS.map(h => (
-              <HorizonChip
-                key={h}
-                label={HORIZON_LABEL[h]}
-                active={horizonFilter === h}
-                onPress={() => setHorizonFilter(h)}
-              />
-            ))}
-          </ScrollView>
+            <View style={styles.summaryItem}>
+              <Text
+                style={[
+                  styles.summaryLabel,
+                  { color: isDark ? '#94A3B8' : '#64748B' },
+                ]}
+              >
+                Win Rate
+              </Text>
+              <Text
+                style={[
+                  styles.summaryValue,
+                  { color: isDark ? '#FFFFFF' : '#0F172A' },
+                ]}
+              >
+                {formatPct(stats.winRatePct, 0)}
+              </Text>
+            </View>
 
-          {/* Top Key Stats Grid */}
-          <View style={styles.statsGrid}>
-            <StatCard
-              label="Win Rate"
-              value={formatPct(stats.winRatePct, 0)}
-              deltaGood={(stats.winRatePct ?? 0) >= 50}
-            />
-            <StatCard
-              label="Avg Return"
-              value={formatPct(stats.avgReturnClosedPct)}
-              deltaGood={(stats.avgReturnClosedPct ?? 0) >= 0}
-            />
-            <StatCard label="Open Picks" value={String(stats.open)} />
-            <StatCard label="Total Logged" value={String(stats.total)} />
-          </View>
-
-          {/* ⭐ Most Recommended Stock of Day */}
-          {topPicks.length > 0 && <TopPicksSection picks={topPicks} />}
-
-          {reviewSoonPicks.length > 0 && (
             <View
               style={[
-                styles.reviewSection,
+                styles.summaryDivider,
                 {
-                  borderColor: colors.warning,
-                  backgroundColor: colors.surface,
+                  backgroundColor: isDark
+                    ? 'rgba(255, 255, 255, 0.08)'
+                    : 'rgba(0, 0, 0, 0.08)',
                 },
               ]}
-            >
-              <View style={styles.reviewHeaderRow}>
-                <Text style={[styles.reviewTitle, { color: colors.warning }]}>
-                  ⚠️ Review Soon ({reviewSoonPicks.length})
-                </Text>
-                <Text
-                  style={[styles.reviewSubtitle, { color: colors.textMuted }]}
-                >
-                  Nearing holding horizon
-                </Text>
-              </View>
-              {reviewSoonPicks.map(item => (
-                <PickCard key={`review-${item.id}`} entry={item} />
-              ))}
+            />
+
+            <View style={styles.summaryItem}>
+              <Text
+                style={[
+                  styles.summaryLabel,
+                  { color: isDark ? '#94A3B8' : '#64748B' },
+                ]}
+              >
+                Avg Return
+              </Text>
+              <Text
+                style={[
+                  styles.summaryValue,
+                  {
+                    color:
+                      (stats.avgReturnClosedPct ?? 0) >= 0
+                        ? isDark
+                          ? '#34D399'
+                          : '#16A34A'
+                        : isDark
+                        ? '#F87171'
+                        : '#DC2626',
+                  },
+                ]}
+              >
+                {formatPct(stats.avgReturnClosedPct)}
+              </Text>
+            </View>
+
+            <View
+              style={[
+                styles.summaryDivider,
+                {
+                  backgroundColor: isDark
+                    ? 'rgba(255, 255, 255, 0.08)'
+                    : 'rgba(0, 0, 0, 0.08)',
+                },
+              ]}
+            />
+
+            <View style={styles.summaryItem}>
+              <Text
+                style={[
+                  styles.summaryLabel,
+                  { color: isDark ? '#94A3B8' : '#64748B' },
+                ]}
+              >
+                Active Picks
+              </Text>
+              <Text
+                style={[
+                  styles.summaryValue,
+                  { color: isDark ? '#34D399' : '#059669' },
+                ]}
+              >
+                {stats.open}
+              </Text>
+            </View>
+          </View>
+
+          {/* Search Input */}
+          <View style={styles.searchWrap}>
+            <SearchBar
+              value={search}
+              onChangeText={setSearch}
+              placeholder="Search stocks by name or ticker..."
+            />
+          </View>
+
+          {/* Sorting filter chips */}
+          <SortChips
+            currentSort={sort}
+            onSelectSort={setSort}
+          />
+
+          {/* Featured Idea (Top Pick) - Highlighted with distinctive card */}
+          {!search && topPick && (
+            <View style={styles.featuredSection}>
+              <Text
+                style={[
+                  styles.sectionSubtitle,
+                  { color: isDark ? '#34D399' : '#059669' },
+                ]}
+              >
+                FEATURED SETUP OF THE DAY
+              </Text>
+              <PickCard entry={topPick} isFeatured={true} />
             </View>
           )}
 
-          <Text
-            style={[styles.sectionTitle, { marginTop: 4, marginBottom: 8 }]}
-          >
-            Currently Open ({openPicks.length})
-          </Text>
+          {/* List Title */}
+          <View style={styles.listTitleRow}>
+            <Text style={styles.listTitle}>
+              Active Positions ({displayedOpenPicks.length})
+            </Text>
+          </View>
         </>
       }
       renderItem={({ item }) => <PickCard entry={item} />}
-      ItemSeparatorComponent={() => <View style={styles.separator} />}
+      ItemSeparatorComponent={() => <RNView style={styles.separator} />}
       ListEmptyComponent={
-        <EmptyState message="No open picks for this horizon." />
+        <EmptyState
+          message={
+            search
+              ? `No stocks found matching "${search}".`
+              : 'No open positions right now.'
+          }
+        />
       }
     />
   );
 }
 
-function TopPicksSection({
-  picks,
-}: {
-  picks: Array<
-    Parameters<typeof import('@/lib/data').getTopRecommendedPicks>[0][0] & {
-      recommendationScore: number;
-    }
-  >;
-}) {
-  const colors = useThemeColors();
-  return (
-    <View
-      style={[
-        styles.topPicksSection,
-        { borderColor: '#f5a623', backgroundColor: colors.surface },
-      ]}
-    >
-      {/* Header */}
-      <View style={styles.topPicksHeader}>
-        <Text style={styles.topPicksTitle}>⭐ Most Recommended Today</Text>
-        <Text style={[styles.topPicksSubtitle, { color: colors.textMuted }]}>
-          Best setup based on price, freshness & score
-        </Text>
-      </View>
-
-      {/* Criteria legend */}
-      <View
-        style={[
-          styles.criteriaRow,
-          { borderColor: colors.border, backgroundColor: colors.background },
-        ]}
-      >
-        <View style={styles.criteriaItem}>
-          <Text style={[styles.criteriaIcon]}>📍</Text>
-          <Text style={[styles.criteriaLabel, { color: colors.textMuted }]}>
-            Near entry
-          </Text>
-        </View>
-        <View style={styles.criteriaItem}>
-          <Text style={styles.criteriaIcon}>🆕</Text>
-          <Text style={[styles.criteriaLabel, { color: colors.textMuted }]}>
-            Fresh pick
-          </Text>
-        </View>
-        <View style={styles.criteriaItem}>
-          <Text style={styles.criteriaIcon}>📊</Text>
-          <Text style={[styles.criteriaLabel, { color: colors.textMuted }]}>
-            High score
-          </Text>
-        </View>
-        <View style={styles.criteriaItem}>
-          <Text style={styles.criteriaIcon}>⚖️</Text>
-          <Text style={[styles.criteriaLabel, { color: colors.textMuted }]}>
-            Good R:R
-          </Text>
-        </View>
-      </View>
-
-      {/* Pick cards with score badge */}
-      {picks.map((pick, idx) => (
-        <View key={pick.id} style={styles.topPickWrap}>
-          {idx === 0 && (
-            <View style={[styles.rankBadge, { backgroundColor: '#f5a623' }]}>
-              <Text style={styles.rankBadgeText}>🥇 Best Pick</Text>
-            </View>
-          )}
-          {idx === 1 && (
-            <View style={[styles.rankBadge, { backgroundColor: colors.tint }]}>
-              <Text style={styles.rankBadgeText}>🥈 Runner Up</Text>
-            </View>
-          )}
-          <View style={[styles.scorePillRow]}>
-            <Text
-              style={[
-                styles.scorePill,
-                { color: '#f5a623', borderColor: '#f5a623' },
-              ]}
-            >
-              Match score: {pick.recommendationScore}/100
-            </Text>
-          </View>
-          <PickCard entry={pick} />
-        </View>
-      ))}
-    </View>
-  );
-}
-
-function HorizonChip({
-  label,
-  active,
-  onPress,
-}: {
-  label: string;
-  active: boolean;
-  onPress: () => void;
-}) {
-  const colors = useThemeColors();
-  return (
-    <Pressable onPress={onPress}>
-      <View
-        style={[
-          styles.chip,
-          {
-            backgroundColor: active ? colors.tint : colors.surface,
-            borderColor: active ? colors.tint : colors.border,
-          },
-        ]}
-      >
-        <Text
-          style={[
-            styles.chipLabel,
-            { color: active ? '#ffffff' : colors.textSecondary },
-          ]}
-        >
-          {label}
-        </Text>
-      </View>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
-  list: {
-    padding: 16,
-    gap: 12,
-  },
-  heading: {
-    fontSize: 24,
-    fontWeight: '800',
-    letterSpacing: -0.4,
-  },
-  subheading: {
-    fontSize: 13,
-    marginTop: 4,
-    marginBottom: 14,
-    lineHeight: 18,
-  },
-  horizonScroll: {
-    marginBottom: 16,
-  },
-  horizonScrollContent: {
-    gap: 8,
-  },
-  chip: {
-    borderWidth: 1,
-    borderRadius: 20,
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-  },
-  chipLabel: {
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  statsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 10,
-    marginBottom: 18,
-  },
-  section: {
-    borderWidth: 1,
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 18,
-  },
-  topPicksSection: {
-    borderWidth: 2,
-    borderRadius: 16,
-    padding: 14,
-    marginBottom: 18,
-    gap: 12,
-  },
-  topPicksHeader: {
-    backgroundColor: 'transparent',
-    gap: 2,
-  },
-  topPicksTitle: {
-    fontSize: 17,
-    fontWeight: '800',
-    letterSpacing: -0.3,
-    color: '#f5a623',
-  },
-  topPicksSubtitle: {
-    fontSize: 12,
-  },
-  criteriaRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    borderWidth: 1,
-    borderRadius: 10,
-    paddingVertical: 8,
-    paddingHorizontal: 4,
-  },
-  criteriaItem: {
-    alignItems: 'center',
-    backgroundColor: 'transparent',
-    gap: 2,
-  },
-  criteriaIcon: {
-    fontSize: 14,
-  },
-  criteriaLabel: {
-    fontSize: 9,
-    fontWeight: '600',
-    textTransform: 'uppercase',
-    letterSpacing: 0.2,
-  },
-  topPickWrap: {
-    backgroundColor: 'transparent',
-    gap: 6,
-  },
-  rankBadge: {
-    alignSelf: 'flex-start',
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-  },
-  rankBadgeText: {
-    color: '#fff',
-    fontSize: 11,
-    fontWeight: '700',
-  },
-  scorePillRow: {
-    backgroundColor: 'transparent',
-    flexDirection: 'row',
-  },
-  scorePill: {
-    fontSize: 11,
-    fontWeight: '700',
-    borderWidth: 1,
-    borderRadius: 20,
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-  },
-  sectionTitle: {
-    fontSize: 17,
-    fontWeight: '700',
-    marginBottom: 4,
-  },
-  sectionSubtitle: {
-    fontSize: 12,
-    marginBottom: 12,
-  },
-  reviewSection: {
-    borderWidth: 1,
-    borderRadius: 14,
-    padding: 14,
-    marginBottom: 18,
-    gap: 10,
-  },
-  reviewHeaderRow: {
+  list: { padding: 16, gap: 10 },
+  summaryBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: 'transparent',
-    marginBottom: 4,
+    borderRadius: 10,
+    borderWidth: 1,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    marginBottom: 10,
   },
-  reviewTitle: {
+  summaryItem: {
+    alignItems: 'center',
+    flex: 1,
+    gap: 2,
+    backgroundColor: 'transparent',
+  },
+  summaryLabel: {
+    fontSize: 11,
+    fontWeight: '600',
+    textTransform: 'uppercase',
+  },
+  summaryValue: {
     fontSize: 15,
     fontWeight: '700',
   },
-  reviewSubtitle: {
+  summaryDivider: {
+    width: StyleSheet.hairlineWidth,
+    height: 24,
+  },
+  searchWrap: {
+    marginBottom: 6,
+    backgroundColor: 'transparent',
+  },
+  featuredSection: {
+    marginTop: 8,
+    marginBottom: 6,
+    backgroundColor: 'transparent',
+    gap: 6,
+  },
+  sectionSubtitle: {
     fontSize: 11,
+    fontWeight: '700',
+    letterSpacing: 0.8,
+  },
+  listTitleRow: {
+    marginTop: 8,
+    marginBottom: 2,
+    backgroundColor: 'transparent',
+  },
+  listTitle: {
+    fontSize: 16,
+    fontWeight: '700',
   },
   separator: {
-    height: 12,
+    height: 10,
     backgroundColor: 'transparent',
   },
 });

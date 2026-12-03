@@ -78,15 +78,31 @@ function simulateTrade(
   let exitIndex = entryIndex;
   let exitPrice = entryPrice;
 
+  let activeStop = levels.stopLoss;
+  let highestPriceSoFar = entryPrice;
+
   for (let j = entryIndex + 1; j < candles.length; j++) {
     const c = candles[j];
     const ageDays = calDays(entryDate, c.date);
+    if (c.high > highestPriceSoFar) highestPriceSoFar = c.high;
+
+    // Active trade management: Breakeven stop at +4% gain
+    const peakGainPct = ((highestPriceSoFar - entryPrice) / entryPrice) * 100;
+    if (peakGainPct >= 4.0) {
+      const beStop = entryPrice * 1.002;
+      if (beStop > activeStop) activeStop = beStop;
+    }
+    // Trailing profit stop at +7% gain
+    if (peakGainPct >= 7.0) {
+      const trailStop = highestPriceSoFar * 0.96;
+      if (trailStop > activeStop) activeStop = trailStop;
+    }
 
     // Stop checked before target on the same day (conservative).
-    if (c.low <= levels.stopLoss) {
-      status = "HIT_STOPLOSS";
+    if (c.low <= activeStop) {
+      status = activeStop >= entryPrice ? "HIT_TARGET" : "HIT_STOPLOSS";
       exitIndex = j;
-      exitPrice = levels.stopLoss;
+      exitPrice = activeStop;
       break;
     }
     if (c.high >= levels.target) {

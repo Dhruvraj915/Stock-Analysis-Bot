@@ -245,3 +245,52 @@ export async function fetchLatestPrices(
   }
   return prices;
 }
+
+/**
+ * Market Regime status for NIFTY 50 index (^NSEI).
+ */
+export interface MarketRegime {
+  isBullish: boolean;
+  niftyClose: number | null;
+  niftySma50: number | null;
+  statusLabel: string;
+}
+
+/**
+ * Fetches NIFTY 50 (^NSEI) price and 50-day SMA to determine whether the broader
+ * market is in a bullish expansion or a cautionary correction/downtrend.
+ */
+export async function fetchMarketRegime(): Promise<MarketRegime> {
+  try {
+    const candles = await fetchCandles("^NSEI");
+    if (candles.length < 50) {
+      return {
+        isBullish: true,
+        niftyClose: null,
+        niftySma50: null,
+        statusLabel: "NEUTRAL",
+      };
+    }
+    const closes = candles.map((c) => c.close);
+    const niftyClose = closes[closes.length - 1];
+    const sum50 = closes.slice(closes.length - 50).reduce((a, b) => a + b, 0);
+    const niftySma50 = sum50 / 50;
+    const isBullish = niftyClose >= niftySma50;
+    return {
+      isBullish,
+      niftyClose: Math.round(niftyClose * 100) / 100,
+      niftySma50: Math.round(niftySma50 * 100) / 100,
+      statusLabel: isBullish
+        ? "🟢 BULLISH (NIFTY > 50 SMA)"
+        : "⚠️ CAUTION: MARKET IN CORRECTION (NIFTY < 50 SMA)",
+    };
+  } catch (err) {
+    console.warn("  ! Note: Could not fetch NIFTY 50 market regime:", (err as Error).message);
+    return {
+      isBullish: true,
+      niftyClose: null,
+      niftySma50: null,
+      statusLabel: "NEUTRAL",
+    };
+  }
+}

@@ -10,10 +10,10 @@ export default function AboutScreen() {
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.container}>
       <Text style={styles.title}>NSE Positional Research</Text>
       <Text style={[styles.body, { color: colors.textSecondary }]}>
-        A zero-cost research tool for medium-term (2–3+ month) positional investing in NSE
+        A zero-cost research tool for 30–35 day positional swing momentum in NSE
         stocks. Every weekday the underlying system scores a curated universe of large/mid/small
-        cap names on a 58% fundamental / 42% technical composite, picks the top 5 per category,
-        and tracks every pick against the market until it hits target, stop-loss, or expires.
+        cap names on a fundamental and technical composite, picks the top names per category,
+        and actively tracks every pick with breakeven & trailing risk management.
       </Text>
 
       <Text style={[styles.sectionTitle, { color: colors.text }]}>How this app works</Text>

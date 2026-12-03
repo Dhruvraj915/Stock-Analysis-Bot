@@ -160,7 +160,23 @@ export function updateStatuses(
     const ageDays = daysBetween(e.date, today);
     const returnPct = ((price - e.entryReference) / e.entryReference) * 100;
 
-    // Trailing stop for longterm holds: if price is > 15% in profit, trail stop 12% below highest checked price
+    // 1. Breakeven Stop Loss: once trade gains >= +4%, move SL to cost (entryPrice + small buffer)
+    if (returnPct >= 4.0) {
+      const breakevenStop = round2(e.entryReference * 1.002);
+      if (breakevenStop > e.stopLoss) {
+        e.stopLoss = breakevenStop;
+      }
+    }
+
+    // 2. Trailing Profit Stop: once trade gains >= +7%, trail stop 4% below current price to lock in profits
+    if (returnPct >= 7.0) {
+      const trailingProfitStop = round2(price * 0.96);
+      if (trailingProfitStop > e.stopLoss) {
+        e.stopLoss = trailingProfitStop;
+      }
+    }
+
+    // 3. Trailing stop for longterm holds: if price is > 15% in profit, trail stop 12% below highest checked price
     if (e.horizon === "longterm" && returnPct > 15) {
       const trailingStop = round2(price * 0.88);
       if (trailingStop > e.stopLoss) {
@@ -172,7 +188,7 @@ export function updateStatuses(
     if (price >= e.target) {
       to = "HIT_TARGET";
     } else if (price <= e.stopLoss) {
-      to = "HIT_STOPLOSS";
+      to = e.stopLoss >= e.entryReference ? "HIT_TARGET" : "HIT_STOPLOSS";
     } else if (ageDays >= e.suggestedHoldingDays) {
       to = "EXPIRED_OPEN";
     } else {

@@ -30,6 +30,7 @@ import {
 import {
   atr,
   closesOf,
+  ema,
   macd,
   momentum,
   nearHigh,
@@ -151,13 +152,27 @@ export function scoreTechnical(
     }
   }
 
+  // --- Pullback / Overextension Check ---
+  // Penalize buying when price is stretched > 12% above 20 EMA.
+  // Boost setups pulling back cleanly within -1% to +3% of 20 EMA.
+  let extensionGate = 1;
+  const ema20 = ema(closes, 20);
+  if (ema20 != null) {
+    const ext = (price - ema20) / ema20;
+    if (ext > 0.12) {
+      extensionGate = Math.max(0.75, 1 - (ext - 0.12) * 2.5); // penalty for chasing vertical moves
+    } else if (ext >= -0.015 && ext <= 0.035) {
+      extensionGate = 1.05; // 5% boost for entering in the pullback sweet spot
+    }
+  }
+
   const rawScore =
     trend * w.trend +
     momentumScore * w.momentum +
     macdBonus * w.macd +
     nearHighBonus * w.nearHigh;
 
-  const score = clamp01(rawScore * rsiGate * volumeGate);
+  const score = clamp01(rawScore * rsiGate * volumeGate * extensionGate);
 
   return {
     trend,
@@ -282,19 +297,31 @@ export function computeTradeLevels(
   let entryLow = price - tp.entryBandAtrMult * atrVal;
   let entryHigh = price + tp.entryBandAtrMult * atrVal;
 
-  // Target: ATR-based projection, aimed at least as high as resistance
+  // Target: ATR-based projection, aligned to resistance only if realistically near (<= 15% above price)
   const atrTarget = price + tp.targetAtrMult * atrVal;
-  let target = resistance != null ? Math.max(atrTarget, resistance) : atrTarget;
+  let target = atrTarget;
+  if (resistance != null && resistance > price && resistance <= price * 1.15) {
+    target = Math.max(atrTarget, resistance);
+  }
 
-  // Stop: ATR-based, extended down to support if support sits below ATR stop
+  // Stop Loss:
+  // Derived from recent swing low (support) or ATR stop.
+  // STRICT RISK BOUNDS:
+  // - Minimum breathing room: at least 4.5% below entry (prevents noise shakeouts)
+  // - Maximum risk cap: no more than 7.5% below entry (eliminates 20%-58% drawdowns)
   const atrStop = price - tp.stopAtrMult * atrVal;
-  let stopLoss = support != null ? Math.min(atrStop, support) : atrStop;
+  let rawStop = atrStop;
+  if (support != null && support < price) {
+    rawStop = Math.max(support - 0.2 * atrVal, atrStop);
+  }
+
+  // Bounded stop loss: [price * 0.925, price * 0.955]
+  let stopLoss = Math.max(0.01, Math.min(price * 0.955, Math.max(price * 0.925, rawStop)));
 
   // --- Sanity clamps ---
-  stopLoss = Math.max(0.01, Math.min(stopLoss, price * 0.99));
   entryLow = Math.max(stopLoss + 0.01, Math.min(entryLow, price));
   entryHigh = Math.max(price, entryHigh);
-  target = Math.max(target, entryHigh * 1.01);
+  target = Math.max(target, entryHigh * 1.04);
 
   const suggestedHoldingDays =
     tp.holdingDaysByCategory[category] ?? tp.defaultHoldingDays;

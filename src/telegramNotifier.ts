@@ -10,6 +10,7 @@
 import { CapCategory, LedgerEntry, ScoredStock } from "./types";
 import { DISCLAIMER } from "./config";
 import { daysBetween, StatusCheckResult } from "./ledger";
+import { MarketRegime } from "./dataFetcher";
 
 const TELEGRAM_MAX_CHARS = 4096;
 
@@ -170,10 +171,14 @@ export function buildDailyMessage(
   statusResult?: StatusCheckResult,
   preExistingOpenTickers: Set<string> = new Set(),
   activeLedgerByTicker: Map<string, LedgerEntry> = new Map(),
+  marketRegime?: MarketRegime,
 ): string {
   const parts: string[] = [];
   parts.push(`📊 <b>NSE Positional Picks — ${dateIso}</b>`);
-  parts.push(`<i>Medium-term (2-3+ month) research, top 5 per cap.</i>`);
+  parts.push(`<i>30–45 Day Positional Research (Pullback &amp; Momentum)</i>`);
+  if (marketRegime) {
+    parts.push(`🏛 <b>Market Status:</b> ${esc(marketRegime.statusLabel)}`);
+  }
 
   // Status-check summary (transitions since last run).
   if (statusResult) {

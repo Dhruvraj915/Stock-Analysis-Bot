@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { parseCsv } from './csv';
 import {
   BacktestTrade,
@@ -9,6 +10,54 @@ import {
 
 import fallbackBacktest from './fallbackBacktest.json';
 import fallbackLedger from './fallbackLedger.json';
+import { fetchMarketIndices } from './marketIndices';
+
+const LEDGER_CACHE_KEY = '@bullvesta_ledger_cache_v3';
+let memoryLedgerCache: LedgerEntry[] | null = null;
+
+/**
+ * Instant synchronous initial ledger (in-memory cache or bundled fallback).
+ * Guarantees zero-millisecond render on Discover screen.
+ */
+export function getInitialLedger(): LedgerEntry[] {
+  if (memoryLedgerCache && memoryLedgerCache.length > 0 && memoryLedgerCache[0]?.horizon) {
+    return memoryLedgerCache;
+  }
+  return fallbackLedger as LedgerEntry[];
+}
+
+/**
+ * Load cached ledger from AsyncStorage on startup into memory.
+ */
+export async function loadCachedLedger(): Promise<LedgerEntry[]> {
+  if (memoryLedgerCache && memoryLedgerCache.length > 0 && memoryLedgerCache[0]?.horizon) {
+    return memoryLedgerCache;
+  }
+  try {
+    const raw = await AsyncStorage.getItem(LEDGER_CACHE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0 && parsed[0]?.horizon) {
+        memoryLedgerCache = parsed;
+        return parsed;
+      }
+    }
+  } catch {
+    // Keep fallback
+  }
+  memoryLedgerCache = fallbackLedger as LedgerEntry[];
+  return memoryLedgerCache;
+}
+
+/**
+ * Preload critical app data during splash screen so Discover is 100% warmed up.
+ */
+export async function preloadDiscoverData(): Promise<void> {
+  await Promise.allSettled([
+    loadCachedLedger(),
+    fetchMarketIndices(),
+  ]);
+}
 
 /**
  * The mobile app has no backend — it reads the same public GitHub repo the
@@ -21,20 +70,35 @@ const REPO_RAW_BASE =
 
 export async function fetchLedger(): Promise<LedgerEntry[]> {
   try {
-    const res = await fetch(`${REPO_RAW_BASE}data/ledger.json`);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 1200);
+    const res = await fetch(`${REPO_RAW_BASE}data/ledger.json`, {
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
     if (res.ok) {
       const parsed = await res.json();
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      // Only accept remote data if it matches the new strategy format
+      if (Array.isArray(parsed) && parsed.length > 0 && parsed[0]?.horizon) {
+        memoryLedgerCache = parsed;
+        AsyncStorage.setItem(LEDGER_CACHE_KEY, JSON.stringify(parsed)).catch(() => {});
+        return parsed;
+      }
     }
   } catch (err) {
-    console.warn('Failed to fetch remote ledger, using fallback:', err);
+    // Graceful fallback on network timeout/failure
   }
-  return fallbackLedger as LedgerEntry[];
+  return loadCachedLedger();
 }
 
 export async function fetchBacktestTrades(): Promise<BacktestTrade[]> {
   try {
-    const res = await fetch(`${REPO_RAW_BASE}backtest-results.csv`);
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 1500);
+    const res = await fetch(`${REPO_RAW_BASE}backtest-results.csv`, {
+      signal: controller.signal,
+    });
+    clearTimeout(timeoutId);
     if (res.ok) {
       const text = await res.text();
       const rows = parseCsv(text);
@@ -301,6 +365,61 @@ export function buildReturnHistogram(
     value: b.count,
     isLoss: b.start < 0,
   }));
+}
+
+export function isBreakevenActive(entry: LedgerEntry): boolean {
+  if (!isActive(entry.status)) return false;
+  const ret = entry.returnPct ?? 0;
+  return ret >= 4.0 || entry.stopLoss >= entry.entryReference;
+}
+
+export function isTrailingActive(entry: LedgerEntry): boolean {
+  if (!isActive(entry.status)) return false;
+  const ret = entry.returnPct ?? 0;
+  return ret >= 7.0;
+}
+
+export type SortOption =
+  | 'newest'
+  | 'highest_return'
+  | 'lowest_return'
+  | 'highest_score'
+  | 'risk_reward';
+
+export function sortLedgerEntries(
+  entries: LedgerEntry[],
+  sort: SortOption,
+): LedgerEntry[] {
+  const copy = [...entries];
+  switch (sort) {
+    case 'newest':
+      return copy.sort((a, b) => (a.date < b.date ? 1 : -1));
+    case 'highest_return':
+      return copy.sort((a, b) => (b.returnPct ?? -999) - (a.returnPct ?? -999));
+    case 'lowest_return':
+      return copy.sort((a, b) => (a.returnPct ?? 999) - (b.returnPct ?? 999));
+    case 'highest_score':
+      return copy.sort((a, b) => b.compositeScore - a.compositeScore);
+    case 'risk_reward':
+      return copy.sort(
+        (a, b) => (b.riskRewardRatio ?? 0) - (a.riskRewardRatio ?? 0),
+      );
+    default:
+      return copy;
+  }
+}
+
+export function filterBySearch(
+  entries: LedgerEntry[],
+  query: string,
+): LedgerEntry[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return entries;
+  return entries.filter(
+    e =>
+      e.ticker.toLowerCase().includes(q) ||
+      e.name.toLowerCase().includes(q),
+  );
 }
 
 export { CAP_CATEGORIES };

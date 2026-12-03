@@ -15,7 +15,7 @@
 import "dotenv/config";
 import { CapCategory, HoldingHorizon, ScoredStock, StockData } from "./types";
 import { HORIZON_PROFILES, UNIVERSE } from "./config";
-import { fetchUniverse, fetchLatestPrices } from "./dataFetcher";
+import { fetchUniverse, fetchLatestPrices, fetchMarketRegime } from "./dataFetcher";
 import { analyzeAll, flattenPicks } from "./analyzer";
 import {
   isActive,
@@ -80,6 +80,10 @@ async function main(): Promise<void> {
   );
 
   // --- 4. Send the combined daily Telegram message -----------------------
+  console.log("Checking NIFTY 50 market regime...");
+  const marketRegime = await fetchMarketRegime();
+  console.log(`  -> Market Status: ${marketRegime.statusLabel}`);
+
   const activeLedgerByTicker = new Map(
     loadLedger()
       .filter((e) => isActive(e.status))
@@ -91,6 +95,7 @@ async function main(): Promise<void> {
     statusResult,
     preExistingOpenTickers,
     activeLedgerByTicker,
+    marketRegime,
   );
   await sendMessage(message);
   console.log(
