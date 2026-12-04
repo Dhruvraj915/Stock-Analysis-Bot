@@ -235,9 +235,9 @@
     "stopLoss": 416.25,
     "suggestedHoldingDays": 150,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 564,
-    "returnPct": -3.04
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 568.8,
+    "returnPct": -2.22
   },
   {
     "id": "2026-07-18:SHILPAMED.NS",
@@ -277,9 +277,9 @@
     "stopLoss": 869.6,
     "suggestedHoldingDays": 150,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1249.1,
-    "returnPct": 0.77
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1207.2,
+    "returnPct": -2.61
   },
   {
     "id": "2026-07-18:RADICO.NS",
@@ -319,7 +319,7 @@
     "stopLoss": 1775.8,
     "suggestedHoldingDays": 150,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
+    "lastCheckedDate": "2026-12-04",
     "lastCheckedPrice": 2416.1,
     "returnPct": 0.3
   },
@@ -339,9 +339,9 @@
     "stopLoss": 1329,
     "suggestedHoldingDays": 150,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1762.3,
-    "returnPct": -17.19
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1735.2,
+    "returnPct": -18.46
   },
   {
     "id": "2026-07-22:ICICIBANK.NS",
@@ -469,9 +469,9 @@
     "stopLoss": 304.85,
     "suggestedHoldingDays": 150,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 355.55,
-    "returnPct": -9.92
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 357,
+    "returnPct": -9.55
   },
   {
     "id": "2026-07-29:CHAMBLFERT.NS",
@@ -511,9 +511,9 @@
     "stopLoss": 2500,
     "suggestedHoldingDays": 150,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 4585,
-    "returnPct": 2.82
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 4599.6,
+    "returnPct": 3.15
   },
   {
     "id": "2026-08-04:BAJFINANCE.NS",
@@ -685,9 +685,9 @@
     "stopLoss": 735.2,
     "suggestedHoldingDays": 150,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1033.8,
-    "returnPct": -11.93
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1024.4,
+    "returnPct": -12.73
   },
   {
     "id": "2026-08-14:AXISBANK.NS:positional",
@@ -923,9 +923,9 @@
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 1.53,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 423.3,
-    "returnPct": -16.22
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 436.35,
+    "returnPct": -13.64
   },
   {
     "id": "2026-08-14:IRCTC.NS:positional",
@@ -989,13 +989,13 @@
     "entryHigh": 1533.43,
     "entryReference": 1508,
     "target": 1990.8,
-    "stopLoss": 1689.6,
+    "stopLoss": 1692.48,
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 3.8,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1760,
-    "returnPct": 16.71
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1763,
+    "returnPct": 16.91
   },
   {
     "id": "2026-08-17:INFY.NS:positional",
@@ -1111,9 +1111,9 @@
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 1.56,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 2051.5,
-    "returnPct": 14.88
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 2033.1,
+    "returnPct": 13.85
   },
   {
     "id": "2026-08-28:TATASTEEL.NS:positional",
@@ -1181,9 +1181,9 @@
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 1.41,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1075.7,
-    "returnPct": -14.71
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1067.9,
+    "returnPct": -15.33
   },
   {
     "id": "2026-09-01:GRSE.NS:positional",
@@ -1227,9 +1227,9 @@
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 1.42,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 3227.9,
-    "returnPct": -7.99
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 3146.3,
+    "returnPct": -10.31
   },
   {
     "id": "2026-09-07:SUNTV.NS:positional",
@@ -1389,13 +1389,13 @@
     "entryHigh": 2156.1,
     "entryReference": 2124.9,
     "target": 2558,
-    "stopLoss": 2221.73,
+    "stopLoss": 2262.43,
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 2.78,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 2314.3,
-    "returnPct": 8.91
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 2356.7,
+    "returnPct": 10.91
   },
   {
     "id": "2026-09-16:CAMS.NS:positional",
@@ -1411,13 +1411,13 @@
     "entryHigh": 715.25,
     "entryReference": 705.7,
     "target": 844.9,
-    "stopLoss": 620,
+    "stopLoss": 707.11,
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 1.62,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 722,
-    "returnPct": 2.31
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 734.6,
+    "returnPct": 4.1
   },
   {
     "id": "2026-09-18:RITES.NS:positional",
@@ -1437,9 +1437,9 @@
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 1.5,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 184.93,
-    "returnPct": -10.76
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 185.23,
+    "returnPct": -10.62
   },
   {
     "id": "2026-09-22:MPHASIS.NS:positional",
@@ -1579,9 +1579,9 @@
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 5.79,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 2115.8,
-    "returnPct": 9.24
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 2087,
+    "returnPct": 7.75
   },
   {
     "id": "2026-10-08:MAHSEAMLES.NS:positional",
@@ -1673,9 +1673,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 2.1,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1900.5,
-    "returnPct": 8.06
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1872.4,
+    "returnPct": 6.46
   },
   {
     "id": "2026-10-16:TATACOMM.NS:positional",
@@ -1695,9 +1695,9 @@
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 1.63,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1745.2,
-    "returnPct": 0.14
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1760.9,
+    "returnPct": 1.04
   },
   {
     "id": "2026-10-22:SRF.NS:positional",
@@ -1717,9 +1717,9 @@
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 3.61,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 2630,
-    "returnPct": 12.85
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 2602.9,
+    "returnPct": 11.68
   },
   {
     "id": "2026-10-22:MAHSEAMLES.NS:positional",
@@ -1763,9 +1763,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 7.72,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 223.44,
-    "returnPct": -2.19
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 222.13,
+    "returnPct": -2.76
   },
   {
     "id": "2026-10-29:LT.NS:positional",
@@ -1785,9 +1785,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 1.78,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 4130,
-    "returnPct": 7.63
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 4110.7,
+    "returnPct": 7.13
   },
   {
     "id": "2026-10-30:VGUARD.NS:positional",
@@ -1803,13 +1803,13 @@
     "entryHigh": 285.99,
     "entryReference": 280.2,
     "target": 350,
-    "stopLoss": 291.17,
+    "stopLoss": 292.13,
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 2.41,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 303.3,
-    "returnPct": 8.24
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 304.3,
+    "returnPct": 8.6
   },
   {
     "id": "2026-11-02:BAJFINANCE.NS:positional",
@@ -1829,9 +1829,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 3.02,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1091.1,
-    "returnPct": 16.19
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1060.5,
+    "returnPct": 12.93
   },
   {
     "id": "2026-11-03:ITC.NS:positional",
@@ -1847,13 +1847,13 @@
     "entryHigh": 269.38,
     "entryReference": 266.4,
     "target": 314.25,
-    "stopLoss": 287.04,
+    "stopLoss": 290.06,
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 3.21,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 299,
-    "returnPct": 12.24
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 302.15,
+    "returnPct": 13.42
   },
   {
     "id": "2026-11-04:HDFCBANK.NS:positional",
@@ -1897,9 +1897,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 3.03,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1290,
-    "returnPct": 3.37
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1294.2,
+    "returnPct": 3.7
   },
   {
     "id": "2026-11-05:CHAMBLFERT.NS:positional",
@@ -1919,9 +1919,9 @@
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 2.35,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 355.75,
-    "returnPct": -9.74
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 353.15,
+    "returnPct": -10.4
   },
   {
     "id": "2026-11-06:NTPC.NS:positional",
@@ -1941,9 +1941,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 2.54,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 326.3,
-    "returnPct": 0.88
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 322,
+    "returnPct": -0.45
   },
   {
     "id": "2026-11-06:POWERGRID.NS:positional",
@@ -1963,9 +1963,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 2.53,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 265,
-    "returnPct": 1.96
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 261.55,
+    "returnPct": 0.63
   },
   {
     "id": "2026-11-09:MRF.NS:positional",
@@ -1985,9 +1985,9 @@
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 1.4,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 129425,
-    "returnPct": 3.45
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 128795,
+    "returnPct": 2.95
   },
   {
     "id": "2026-11-12:MPHASIS.NS:positional",
@@ -2007,9 +2007,9 @@
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 1.44,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 2380,
-    "returnPct": -0.42
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 2368,
+    "returnPct": -0.92
   },
   {
     "id": "2026-11-13:CROMPTON.NS:positional",
@@ -2029,9 +2029,9 @@
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 3.43,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 193.57,
-    "returnPct": -10.38
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 192,
+    "returnPct": -11.11
   },
   {
     "id": "2026-11-16:BANDHANBNK.NS:positional",
@@ -2051,9 +2051,9 @@
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 1.64,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 161.5,
-    "returnPct": -6.58
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 157.15,
+    "returnPct": -9.1
   },
   {
     "id": "2026-11-17:COALINDIA.NS:positional",
@@ -2073,9 +2073,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 4.01,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 390.5,
-    "returnPct": -1.76
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 387.5,
+    "returnPct": -2.52
   },
   {
     "id": "2026-11-17:HFCL.NS:positional",
@@ -2095,9 +2095,9 @@
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 2.17,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 178.45,
-    "returnPct": -8.58
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 176.14,
+    "returnPct": -9.76
   },
   {
     "id": "2026-11-20:INFY.NS:positional",
@@ -2113,13 +2113,13 @@
     "entryHigh": 1108.93,
     "entryReference": 1091.9,
     "target": 1278.9,
-    "stopLoss": 1094.08,
+    "stopLoss": 1124.45,
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 1.68,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1151.8,
-    "returnPct": 5.49
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1171.3,
+    "returnPct": 7.27
   },
   {
     "id": "2026-11-23:TATASTEEL.NS:positional",
@@ -2163,9 +2163,9 @@
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 4.81,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 31800,
-    "returnPct": 2.51
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 31200,
+    "returnPct": 0.58
   },
   {
     "id": "2026-11-26:TATASTEEL.NS:positional",
@@ -2185,9 +2185,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 3.59,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 161,
-    "returnPct": 1.07
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 161.9,
+    "returnPct": 1.63
   },
   {
     "id": "2026-11-26:ADANIENT.NS:positional",
@@ -2207,9 +2207,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 2.42,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 2601,
-    "returnPct": -2.53
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 2612.9,
+    "returnPct": -2.08
   },
   {
     "id": "2026-11-26:GALAXYSURF.NS:positional",
@@ -2225,13 +2225,13 @@
     "entryHigh": 2035.39,
     "entryReference": 1994.5,
     "target": 2697,
-    "stopLoss": 2142.24,
+    "stopLoss": 2144.64,
     "suggestedHoldingDays": 150,
     "riskRewardRatio": 2,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 2231.5,
-    "returnPct": 11.88
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 2234,
+    "returnPct": 12.01
   },
   {
     "id": "2026-11-27:CUMMINSIND.NS:positional",
@@ -2251,9 +2251,9 @@
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 4.88,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 4337.2,
-    "returnPct": 5.76
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 4321,
+    "returnPct": 5.37
   },
   {
     "id": "2026-11-27:ASHOKLEY.NS:positional",
@@ -2273,9 +2273,9 @@
     "suggestedHoldingDays": 120,
     "riskRewardRatio": 1.47,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 150.33,
-    "returnPct": -3.73
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 148.48,
+    "returnPct": -4.91
   },
   {
     "id": "2026-12-02:BAJAJFINSV.NS:positional",
@@ -2295,9 +2295,9 @@
     "suggestedHoldingDays": 90,
     "riskRewardRatio": 1.65,
     "status": "STILL_OPEN",
-    "lastCheckedDate": "2026-12-03",
-    "lastCheckedPrice": 1818,
-    "returnPct": 0.39
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1776.6,
+    "returnPct": -1.89
   },
   {
     "id": "2026-12-03:AXISBANK.NS:positional",
@@ -2316,7 +2316,10 @@
     "stopLoss": 1344.16,
     "suggestedHoldingDays": 30,
     "riskRewardRatio": 1.37,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1443,
+    "returnPct": 2.52
   },
   {
     "id": "2026-12-03:ICICIBANK.NS:positional",
@@ -2335,7 +2338,10 @@
     "stopLoss": 1569.06,
     "suggestedHoldingDays": 30,
     "riskRewardRatio": 1.34,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1663,
+    "returnPct": 1.22
   },
   {
     "id": "2026-12-03:TCS.NS:positional",
@@ -2354,7 +2360,10 @@
     "stopLoss": 2361.61,
     "suggestedHoldingDays": 30,
     "riskRewardRatio": 1.44,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 2546,
+    "returnPct": 1.84
   },
   {
     "id": "2026-12-03:JSWSTEEL.NS:positional",
@@ -2373,7 +2382,10 @@
     "stopLoss": 1258.98,
     "suggestedHoldingDays": 30,
     "riskRewardRatio": 1.27,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1303.6,
+    "returnPct": -1.12
   },
   {
     "id": "2026-12-03:INDHOTEL.NS:positional",
@@ -2392,7 +2404,10 @@
     "stopLoss": 861.31,
     "suggestedHoldingDays": 35,
     "riskRewardRatio": 1.41,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 905.85,
+    "returnPct": 0.44
   },
   {
     "id": "2026-12-03:AUROPHARMA.NS:positional",
@@ -2411,7 +2426,10 @@
     "stopLoss": 1793.87,
     "suggestedHoldingDays": 35,
     "riskRewardRatio": 1.35,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1901.6,
+    "returnPct": 1.24
   },
   {
     "id": "2026-12-03:OBEROIRLTY.NS:positional",
@@ -2430,7 +2448,10 @@
     "stopLoss": 1808.52,
     "suggestedHoldingDays": 35,
     "riskRewardRatio": 1.44,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1934,
+    "returnPct": 1.36
   },
   {
     "id": "2026-12-03:SUNTV.NS:positional",
@@ -2449,7 +2470,10 @@
     "stopLoss": 598.06,
     "suggestedHoldingDays": 35,
     "riskRewardRatio": 1.54,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 645.1,
+    "returnPct": -0.22
   },
   {
     "id": "2026-12-03:FEDERALBNK.NS:positional",
@@ -2468,7 +2492,10 @@
     "stopLoss": 329.89,
     "suggestedHoldingDays": 35,
     "riskRewardRatio": 1.52,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 355.9,
+    "returnPct": 1.98
   },
   {
     "id": "2026-12-03:FINEORG.NS:positional",
@@ -2487,7 +2514,10 @@
     "stopLoss": 5658.37,
     "suggestedHoldingDays": 35,
     "riskRewardRatio": 1.44,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 6109,
+    "returnPct": 2
   },
   {
     "id": "2026-12-03:CDSL.NS:positional",
@@ -2506,6 +2536,9 @@
     "stopLoss": 1357.2,
     "suggestedHoldingDays": 35,
     "riskRewardRatio": 1.44,
-    "status": "OPEN"
+    "status": "STILL_OPEN",
+    "lastCheckedDate": "2026-12-04",
+    "lastCheckedPrice": 1434,
+    "returnPct": 0.26
   }
 ]
